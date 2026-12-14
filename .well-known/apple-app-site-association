@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["3D465Z2MU3.com.mildsupanat.wangpah"],
+        "components": [
+          { "/": "/i/*" },
+          { "/": "/f/*" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ว่างป่ะ · Wangpah</title>
+<link rel="icon" href="assets/icon-256.png"><link rel="stylesheet" href="/style.css">
+</head>
+<body><main>
+  <section class="hero">
+    <img src="/assets/icon-256.png" alt="Wangpah">
+    <h1 id="title">ว่างป่ะ · Wangpah</h1>
+    <p id="sub" class="meta"></p>
+  </section>
+  <div id="box" hidden>
+    <div class="code" id="code"></div>
+    <p style="text-align:center"><a class="btn" id="open" href="#">เปิดในแอป · Open in app</a></p>
+    <p class="meta" style="text-align:center">ยังไม่มีแอป? แอปกำลังจะเปิดให้ใช้บน App Store<br>Don't have the app yet? It is coming soon to the App Store.</p>
+  </div>
+  <footer id="nf" hidden>
+    <p>ไม่พบหน้านี้ · Page not found</p>
+    <p><a href="/">กลับหน้าแรก · Home</a></p>
+  </footer>
+</main>
+<script>
+(function () {
+  // /i/ABC234 = บัตรเชิญ (6 ตัว), /f/ABCD2345 = โค้ดเพื่อน (8 ตัว)
+  var m = location.pathname.match(/^\/(i|f)\/([A-Za-z0-9]+)\/?$/);
+  var ok = m && ((m[1] === "i" && m[2].length === 6) || (m[1] === "f" && m[2].length === 8));
+  if (!ok) { document.getElementById("nf").hidden = false; return; }
+  var code = m[2].toUpperCase();
+  var invite = m[1] === "i";
+  document.getElementById("title").textContent = invite ? "คุณได้รับบัตรเชิญ · You're invited" : "เพื่อนอยากเป็นเพื่อนกับคุณ · Friend request";
+  document.getElementById("sub").textContent = invite ? "ใช้โค้ดนี้เข้าแอปว่างป่ะ · Use this code to join Wangpah" : "ใช้โค้ดนี้เพิ่มเพื่อนในแอป · Use this code to add a friend";
+  document.getElementById("code").textContent = invite ? code : code.slice(0, 4) + "-" + code.slice(4);
+  document.getElementById("open").href = "wangpah://" + (invite ? "invite/" : "friend/") + code;
+  document.getElementById("box").hidden = false;
+})();
+</script>
+</body></html>
